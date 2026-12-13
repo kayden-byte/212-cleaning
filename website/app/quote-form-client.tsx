@@ -1,9 +1,10 @@
 "use client";
 import QuoteVerification from "./quote-verification";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { sendContact } from "./contact-action";
 export default function QuoteForm({services,initialService,initialLocation,deliveryReady,captchaSiteKey}:{services:string[];initialService:string;initialLocation:string;deliveryReady:boolean;captchaSiteKey?:string}){
 const [state,action,pending]=useActionState(async (previous: {ok:boolean;message:string;attempt?:number}, data:FormData)=>({...await sendContact(previous,data),attempt:(previous.attempt||0)+1}),{ok:false,message:"",attempt:0});
+useEffect(()=>{if(!state.ok)return;const w=window as unknown as {dataLayer?:Record<string,unknown>[]};(w.dataLayer=w.dataLayer||[]).push({event:"quote_form_submit",form_id:"quote"});},[state.ok]);
 return <form action={action} className="contact-form">
 <div className="free-quote-heading"><span className="free-quote-label">NO-OBLIGATION ESTIMATE</span><h3>Request a <span>Free Quote</span></h3><p>Tell us what needs cleaning. We’ll get in touch to discuss your project.</p></div>
 {!deliveryReady&&<div className="form-availability"><strong>Prefer to get started now?</strong><p>Online requests are being set up. Call <a href="tel:+12125379219">(212) 537-9219</a> to discuss your quote.</p></div>}

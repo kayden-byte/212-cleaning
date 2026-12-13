@@ -11,6 +11,8 @@ import { regions } from "./area-data";
 import { Phone } from "./design-components";
 import SiteNavigation from "./site-navigation";
 import { siteUrl, indexingEnabled } from "./seo";
+import Script from "next/script";
+const GTM_ID="GTM-PQNP2SG7";
 export const metadata: Metadata = {
  metadataBase:new URL(siteUrl),title:{default:"212 Maintenance | NYC, Long Island & New Jersey Floor Cleaning",template:"%s | 212 Maintenance"},
  description:"Residential and commercial carpet cleaning, tile and grout cleaning, stone polishing, vinyl floor care, and concrete cleaning in NYC, Long Island, and New Jersey.",
@@ -20,7 +22,10 @@ export const metadata: Metadata = {
  twitter:{card:"summary",title:"212 Maintenance",description:"Residential and commercial cleaning across NYC, Long Island, and New Jersey."},
 };
 export default function Layout({children}:{children:React.ReactNode}){
-return <html lang="en"><body className={`${headingFont.variable} ${bodyFont.variable}`}><AuthProvider>
+return <html lang="en"><body className={`${headingFont.variable} ${bodyFont.variable}`}>
+<Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}</Script>
+<noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{display:"none",visibility:"hidden"}}/></noscript>
+<AuthProvider>
 <a className="skip-link" href="#main-content">Skip to content</a>
 <div className="topbar"><div className="wrap topbar-inner"><span>RESIDENTIAL & COMMERCIAL</span><span>NEW YORK CITY + LONG ISLAND + NEW JERSEY</span></div></div>
 <header className="site-header"><div className="wrap"><div className="brand-row"><Link className="brand" href="/" aria-label="212 Maintenance home"><Image src="/212-maintenance.webp" alt="" width={1427} height={1102} unoptimized priority/><span className="brand-name">212 <span>Maintenance</span></span></Link><a className="header-phone" href="tel:+12125379219"><span className="header-call-label">LET’S TALK ABOUT YOUR SPACE</span><span><Phone/> (212) 537-9219</span></a></div>
